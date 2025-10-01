@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HALOO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">SPACES.TERRITORY</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </header>
+
+  <section class="hero">
+    <video autoplay muted loop class="background-video">
+      <source src="vecteezy_a-glowing-orbit-of-a-galaxy-surrounded-by-countless-stars_52262321.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="hero-content">
+      <h1 class="typing"></h1>
+      <!-- Teks dengan efek flash scatter -->
+      <p class="flash-text">
+        <span>S</span><span>P</span><span>A</span><span>C</span><span>E</span>
+        <span> </span>
+        <span>A</span><span>R</span><span>E</span>
+        <span> </span>
+        <span>M</span><span>A</span><span>J</span><span>E</span><span>S</span><span>T</span><span>I</span><span>C</span>
+      </p>
+      <a href="#" class="btn">Get Started</a>
+    </div>
+  </section>
+
+  <script>
+    const text = "WELCOME!";
+    const typingElement = document.querySelector(".typing");
+    let index = 0;
+    let isDeleting = false;
+    let speed = 200;
+
+    function type() {
+      if (!isDeleting) {
+        typingElement.textContent = text.substring(0, index + 1);
+        index++;
+        if (index === text.length) {
+          isDeleting = true;
+          speed = 1100;
+        } else {
+          speed = 250;
+        }
+      } else {
+        typingElement.textContent = text.substring(0, index - 1);
+        index--;
+        if (index === 0) {
+          isDeleting = false;
+          speed = 500;
+        } else {
+          speed = 100;
+        }
+      }
+      setTimeout(type, speed);
+    }
+
+    type();
+  </script>
+</body>
+</html>
